@@ -95,7 +95,7 @@ AKS
 | 5 | Configuration & Secrets | ConfigMaps, Secrets, environment configuration | ✅ Completed |
 | 6 | Storage & Stateful Workloads | PV, PVC, StorageClasses | ✅ Completed |
 | 7 | Production Workload Engineering | Probes, resources, HPA, disruption/resilience | ✅ Completed |
-| 8 | Helm & Application Packaging | Helm charts, values, environments | ⬜ Planned |
+| 8 | Helm & Application Packaging | Helm charts, values, environments | ✅ Completed |
 | 9 | Kubernetes Security | RBAC, ServiceAccounts, security contexts, scanning | ⬜ Planned |
 | 10 | Observability | Prometheus, Grafana, metrics, logs | ⬜ Planned |
 | 11 | CI/CD & Container Security | GitHub Actions, image builds, scanning, registry | ⬜ Planned |
@@ -185,8 +185,12 @@ Detailed implementation:
 
 Phase 7 completed the production workload engineering layer with startup, liveness, and readiness probes; CPU and memory requests and limits; Horizontal Pod Autoscaling; PodDisruptionBudget protection; rolling-update availability controls; and production Kustomize composition with environment-specific configuration.
 
+### Phase 8 — Helm & Application Packaging
+
+Phase 8 packaged the production-ready platform API as a reusable Helm chart. The chart includes templated Deployment, Service, Ingress, HorizontalPodAutoscaler, PodDisruptionBudget, environment configuration, and file-mounted application configuration. Development and production values provide environment-specific configuration from the same chart, with Helm linting and rendering validated for both environments.
+
 ### Next Phase
 
-**Phase 8 — Helm & Application Packaging**
+**Phase 9 — Kubernetes Security**
 
-The next phase will package the Kubernetes application using Helm charts and environment-specific values, building on the production-ready manifests completed in Phase 7.
+The next phase will strengthen the Kubernetes security model with RBAC, ServiceAccounts, security contexts, least-privilege workload configuration, and security validation.
