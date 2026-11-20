@@ -28,12 +28,18 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
     spec:
+      serviceAccountName: {{ default (include "platform-api.fullname" .) .Values.serviceAccount.name }}
+      automountServiceAccountToken: {{ .Values.serviceAccount.automount }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       containers:
         - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.containerSecurityContext | nindent 12 }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
@@ -47,6 +53,10 @@ spec:
             - name: platform-config
               mountPath: {{ .Values.config.mountPath }}
               readOnly: true
+            {{- if .Values.securityTmp.enabled }}
+            - name: security-tmp
+              mountPath: {{ .Values.securityTmp.mountPath }}
+            {{- end }}
           startupProbe:
             httpGet:
               path: {{ .Values.startupProbe.path }}
@@ -79,6 +89,11 @@ spec:
             items:
               - key: application.properties
                 path: {{ .Values.config.fileName }}
+        {{- if .Values.securityTmp.enabled }}
+        - name: security-tmp
+          emptyDir:
+            sizeLimit: {{ .Values.securityTmp.sizeLimit }}
+        {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

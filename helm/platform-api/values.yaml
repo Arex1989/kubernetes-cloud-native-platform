@@ -81,3 +81,27 @@ podLabels: {}
 nodeSelector: {}
 tolerations: []
 affinity: {}
+
+serviceAccount:
+  create: true
+  automount: false
+  name: ""
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 999
+  runAsGroup: 999
+  seccompProfile:
+    type: RuntimeDefault
+
+securityTmp:
+  enabled: true
+  mountPath: /tmp
+  sizeLimit: 64Mi
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
