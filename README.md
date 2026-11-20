@@ -96,7 +96,7 @@ AKS
 | 6 | Storage & Stateful Workloads | PV, PVC, StorageClasses | ✅ Completed |
 | 7 | Production Workload Engineering | Probes, resources, HPA, disruption/resilience | ✅ Completed |
 | 8 | Helm & Application Packaging | Helm charts, values, environments | ✅ Completed |
-| 9 | Kubernetes Security | RBAC, ServiceAccounts, security contexts, scanning | ⬜ Planned |
+| 9 | Kubernetes Security | RBAC, ServiceAccounts, security contexts, scanning | ✅ Completed |
 | 10 | Observability | Prometheus, Grafana, metrics, logs | ⬜ Planned |
 | 11 | CI/CD & Container Security | GitHub Actions, image builds, scanning, registry | ⬜ Planned |
 | 12 | AKS Infrastructure with Terraform | AKS, ACR, identity, networking, Terraform | ⬜ Planned |
@@ -189,8 +189,14 @@ Phase 7 completed the production workload engineering layer with startup, livene
 
 Phase 8 packaged the production-ready platform API as a reusable Helm chart. The chart includes templated Deployment, Service, Ingress, HorizontalPodAutoscaler, PodDisruptionBudget, environment configuration, and file-mounted application configuration. Development and production values provide environment-specific configuration from the same chart, with Helm linting and rendering validated for both environments.
 
+### Phase 9 — Kubernetes Security
+
+Phase 9 hardened the platform API using a dedicated ServiceAccount with automatic API token mounting disabled and no unnecessary workload RBAC permissions. The workload now enforces non-root execution with UID/GID 999, RuntimeDefault seccomp, disabled privilege escalation, dropped Linux capabilities, and a read-only root filesystem. A size-limited 64Mi emptyDir provides controlled writable /tmp storage required by Gunicorn while preserving the immutable root filesystem.
+
+The hardened Helm workload was validated in a local multi-node Kind cluster. Both replicas successfully reached Running and Ready state with zero restarts, the application health endpoint responded successfully through the Kubernetes Service, and live authorization checks confirmed that the platform-api ServiceAccount cannot read Pods, Secrets, ConfigMaps, Deployments, or Services.
+
 ### Next Phase
 
-**Phase 9 — Kubernetes Security**
+**Phase 10 — Observability**
 
-The next phase will strengthen the Kubernetes security model with RBAC, ServiceAccounts, security contexts, least-privilege workload configuration, and security validation.
+The next phase will add Kubernetes observability with metrics, monitoring, dashboards, and logging, building on the production-ready and security-hardened platform workload.
