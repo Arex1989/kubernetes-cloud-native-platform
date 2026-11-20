@@ -1,0 +1,8 @@
+application:
+  environment: production
+  logLevel: info
+  healthEnabled: true
+  metricsEnabled: true
+
+ingress:
+  host: platform.local

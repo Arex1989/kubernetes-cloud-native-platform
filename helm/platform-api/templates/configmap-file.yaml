@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "platform-api.fullname" . }}-file-config
+  labels:
+    {{- include "platform-api.labels" . | nindent 4 }}
+    phase: configuration
+data:
+  application.properties: |
+    application.name=cloud-native-platform-api
+    application.environment={{ .Values.application.environment }}
+    logging.level={{ .Values.application.logLevel }}
+    feature.health.enabled={{ .Values.application.healthEnabled }}
+    feature.metrics.enabled={{ .Values.application.metricsEnabled }}

@@ -1,0 +1,27 @@
+platform-api has been deployed successfully.
+
+{{- if .Values.ingress.enabled }}
+
+Application URL:
+  http://{{ .Values.ingress.host }}{{ .Values.ingress.path }}
+
+Ingress class:
+  {{ .Values.ingress.className }}
+
+{{- else }}
+
+Ingress is disabled.
+
+To access the application locally, run:
+  kubectl port-forward service/{{ include "platform-api.fullname" . }} 8080:{{ .Values.service.port }}
+
+Then open:
+  http://127.0.0.1:8080
+
+{{- end }}
+
+Release:
+  {{ .Release.Name }}
+
+Namespace:
+  {{ .Release.Namespace }}

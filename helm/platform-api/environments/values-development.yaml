@@ -1,0 +1,8 @@
+application:
+  environment: development
+  logLevel: debug
+  healthEnabled: true
+  metricsEnabled: true
+
+ingress:
+  host: platform.local
