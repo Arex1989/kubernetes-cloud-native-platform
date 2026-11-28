@@ -1,0 +1,47 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: platform-api-alerts
+  namespace: project4
+  labels:
+    release: monitoring
+    app.kubernetes.io/name: platform-api
+spec:
+  groups:
+    - name: platform-api.rules
+      rules:
+        - alert: PlatformAPIReplicasUnavailable
+          expr: kube_deployment_status_replicas_available{namespace="project4",deployment="platform-api"} < 2
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Platform API has fewer than two available replicas"
+            description: "Platform API available replicas have been below two for 2 minutes."
+
+        - alert: PlatformAPIScrapeFailure
+          expr: up{namespace="project4",service="platform-api"} == 0
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Prometheus cannot scrape a Platform API replica"
+            description: "Prometheus has failed to scrape {{ $labels.instance }} for 2 minutes."
+
+        - alert: PlatformAPIHighCPU
+          expr: sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="project4",container="platform-api",pod=~"platform-api-.*"}[5m])) > 0.4
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Platform API CPU usage is above 80% of its limit"
+            description: "Pod {{ $labels.pod }} has sustained CPU usage above 400m."
+
+        - alert: PlatformAPIHighMemory
+          expr: sum by (pod) (container_memory_working_set_bytes{namespace="project4",container="platform-api",pod=~"platform-api-.*"}) > 214748364.8
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Platform API memory usage is above 80% of its limit"
+            description: "Pod {{ $labels.pod }} has sustained memory usage above 204.8Mi."
