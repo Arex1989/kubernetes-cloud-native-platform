@@ -6,6 +6,8 @@ metadata:
     {{- include "platform-api.labels" . | nindent 4 }}
     phase: configuration
 data:
+  APP_VERSION: {{ .Chart.AppVersion | quote }}
+  ENVIRONMENT: {{ .Values.application.environment | quote }}
   APP_ENV: {{ .Values.application.environment | quote }}
   LOG_LEVEL: {{ .Values.application.logLevel | quote }}
   FEATURE_HEALTH_ENDPOINT: {{ .Values.application.healthEnabled | quote }}

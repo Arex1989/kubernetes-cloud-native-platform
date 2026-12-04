@@ -167,7 +167,6 @@ Detailed implementation:
 
 [`docs/kubernetes-configuration-secrets.md`](docs/kubernetes-configuration-secrets.md)
 
-### Current Phase
 
 ### Phase 6 – Storage & Stateful Workloads ✅ Completed
 
@@ -181,22 +180,50 @@ Detailed implementation:
 
 [`docs/kubernetes-storage.md`](docs/kubernetes-storage.md)
 
-### Phase 7 — Production Workload Engineering
+### Phase 7 — Production Workload Engineering — Completed
 
 Phase 7 completed the production workload engineering layer with startup, liveness, and readiness probes; CPU and memory requests and limits; Horizontal Pod Autoscaling; PodDisruptionBudget protection; rolling-update availability controls; and production Kustomize composition with environment-specific configuration.
 
-### Phase 8 — Helm & Application Packaging
+### Phase 8 — Helm & Application Packaging — Completed
 
 Phase 8 packaged the production-ready platform API as a reusable Helm chart. The chart includes templated Deployment, Service, Ingress, HorizontalPodAutoscaler, PodDisruptionBudget, environment configuration, and file-mounted application configuration. Development and production values provide environment-specific configuration from the same chart, with Helm linting and rendering validated for both environments.
 
-### Phase 9 — Kubernetes Security
+### Phase 9 — Kubernetes Security — Completed
 
 Phase 9 hardened the platform API using a dedicated ServiceAccount with automatic API token mounting disabled and no unnecessary workload RBAC permissions. The workload now enforces non-root execution with UID/GID 999, RuntimeDefault seccomp, disabled privilege escalation, dropped Linux capabilities, and a read-only root filesystem. A size-limited 64Mi emptyDir provides controlled writable /tmp storage required by Gunicorn while preserving the immutable root filesystem.
 
 The hardened Helm workload was validated in a local multi-node Kind cluster. Both replicas successfully reached Running and Ready state with zero restarts, the application health endpoint responded successfully through the Kubernetes Service, and live authorization checks confirmed that the platform-api ServiceAccount cannot read Pods, Secrets, ConfigMaps, Deployments, or Services.
 
+### Phase 10 — Observability & Monitoring — Completed
+
+- Prometheus, Grafana and Alertmanager deployed using Helm.
+- Kubernetes infrastructure and application metrics exposure implemented.
+
+### Phase 11 — CI/CD & Container Security — Completed
+
+- GitHub Actions CI pipeline and Trivy vulnerability scanning implemented.
+- Container security assessment and remediation documented.
+
+### Phase 12 — Azure AKS Infrastructure with Terraform — Completed
+
+- Provisioned Azure AKS with two worker nodes, managed identity, RBAC and Azure CNI Overlay networking.
+- Implemented restricted Kubernetes API access and remote Terraform state.
+- Published a hardened container image to GitHub Container Registry.
+- Successfully deployed and validated the application using Helm on Azure AKS.
+- Passed all 10 runtime security checks in the inspected container.
+- Reduced HIGH vulnerability findings from 59 to 47 (20.3% reduction), eliminating all 12 previously fixable findings.
+- Recorded zero detected secrets during container secret scanning.
+- Processed 98,455 successful HTTP requests in approximately 180 seconds (547 requests per second).
+- Demonstrated automatic horizontal scaling from 2 to 4 to 5 and back to 2 replicas.
+- Destroyed all six Terraform-managed resources and verified Azure infrastructure cleanup.
+- Parameterized environment-specific Terraform configuration and passed validation.
+
+Detailed evidence and limitations: [Phase 12 AKS Validation](docs/phase-12-aks-validation.md).
+
 ### Next Phase
 
-**Phase 10 — Observability**
+- Phase 13 — GitOps Platform Engineering with Argo CD.
+- Phase 14 — Failure Testing & Troubleshooting.
+- Phase 15 — Production Validation & Portfolio Closure.
 
-The next phase will add Kubernetes observability with metrics, monitoring, dashboards, and logging, building on the production-ready and security-hardened platform workload.
+**Project progress: 12 of 15 phases completed (80%).**

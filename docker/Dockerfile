@@ -12,11 +12,17 @@ COPY app/requirements.txt /tmp/requirements.txt
 
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
+# Remove build-only package manager from application environment
+RUN /opt/venv/bin/python -m pip uninstall -y pip
+
 
 # ==========================================
 # Stage 2 - Production Runtime
 # ==========================================
 FROM python:3.14-slim AS runtime
+
+# Apply available Debian security patches and remove runtime pip
+RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade libssl3t64 libzstd1 openssl openssl-provider-legacy && rm -rf /var/lib/apt/lists/* && /usr/local/bin/python -m pip uninstall -y pip && rm -rf /usr/local/lib/python3.14/ensurepip/_bundled
 
 WORKDIR /app
 
