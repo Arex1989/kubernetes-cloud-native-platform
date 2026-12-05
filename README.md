@@ -220,10 +220,25 @@ The hardened Helm workload was validated in a local multi-node Kind cluster. Bot
 
 Detailed evidence and limitations: [Phase 12 AKS Validation](docs/phase-12-aks-validation.md).
 
+### Phase 13 — GitOps Platform Engineering — Completed
+
+- Installed Argo CD v3.6.4 and verified all seven component pods.
+- Implemented declarative continuous delivery using GitHub and Helm.
+- Deployed the application into an isolated GitOps-managed Kubernetes namespace.
+- Enabled automated synchronization, resource pruning and self-healing.
+- Installed Kubernetes Metrics Server and restored HPA resource metrics availability.
+- Successfully demonstrated configuration drift detection and automatic reconciliation without manual synchronization.
+- Verified final Argo CD application status: Synced and Healthy.
+- Verified application version 2.0.0 and development environment at runtime.
+- Completed all GitOps testing locally without additional Azure infrastructure expenditure.
+
+Declarative configuration: [Argo CD Application](gitops/argocd/platform-api.yaml).
+
+Detailed evidence and limitations: [Phase 13 GitOps Validation](docs/phase-13-gitops-validation.md).
+
 ### Next Phase
 
-- Phase 13 — GitOps Platform Engineering with Argo CD.
 - Phase 14 — Failure Testing & Troubleshooting.
 - Phase 15 — Production Validation & Portfolio Closure.
 
-**Project progress: 12 of 15 phases completed (80%).**
+**Project progress: 13 of 15 phases technically completed (86.7%).**
