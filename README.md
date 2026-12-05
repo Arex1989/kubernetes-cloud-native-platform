@@ -19,70 +19,37 @@ The platform will progressively integrate:
 - Prometheus and Grafana observability
 - GitHub Actions CI/CD
 - Container image security scanning
-- Azure Container Registry (ACR)
+- GitHub Container Registry (GHCR)
 - Azure Kubernetes Service (AKS)
 - Terraform Infrastructure as Code
 - Argo CD GitOps delivery
 - Failure testing and troubleshooting
 
-## Target Architecture
+## Implemented Architecture
 
-```text
-Developer
-    |
-    v
-GitHub
-    |
-    v
-GitHub Actions
-    |
-    +-- Test
-    +-- Build Docker Image
-    +-- Security Scan
-    +-- Push Image
-              |
-              v
-             ACR
-              |
-              v
-        +-------------+
-        |     AKS     |
-        | Kubernetes  |
-        +------+------+
-               |
-       +-------+--------+
-       |       |        |
-       v       v        v
-    Ingress  Service  Workloads
-                       |
-                +------+------+ 
-                |      |      |
-                v      v      v
-              Pods   Config  Storage
-                       |
-                       v
-                    Secrets
+```mermaid
+flowchart TD
+    DEV[Developer] --> GIT[GitHub Repository]
+    GIT --> CI[GitHub Actions CI]
+    CI --> BUILD[Docker Build and Testing]
+    BUILD --> SCAN[Trivy Security Scan]
+    SCAN --> GHCR[GitHub Container Registry]
+    TF[Terraform] --> AKS[Azure AKS - Decommissioned]
+    GHCR --> AKS
+    AKS --> APP[Helm Workloads and Autoscaling]
+    GIT --> ARGO[Argo CD]
+    ARGO --> KIND[Local Kind Cluster]
+    IMG[Local ARM64 Image] --> KIND
+    KIND --> HELM[Helm Managed Workloads]
+    KIND --> GITOPS[GitOps Managed Workloads]
+    KIND --> PROM[Prometheus]
+    PROM --> GRAFANA[Grafana]
+    PROM --> ALERT[Alertmanager]
+    KIND --> MS[Metrics Server]
+    MS --> HPA[Horizontal Pod Autoscaling]
+```
 
-               AKS
-                |
-        +-------+-------+
-        |               |
-        v               v
-   Prometheus          Logs
-        |
-        v
-     Grafana
-
-GitHub
-   |
-   v
-Argo CD
-   |
-   v
-GitOps Deployment
-   |
-   v
-AKS
+Azure AKS was provisioned, validated and decommissioned. GitOps and failure recovery were validated locally in Kind.
 
 ## Engineering Roadmap
 
@@ -97,12 +64,12 @@ AKS
 | 7 | Production Workload Engineering | Probes, resources, HPA, disruption/resilience | ✅ Completed |
 | 8 | Helm & Application Packaging | Helm charts, values, environments | ✅ Completed |
 | 9 | Kubernetes Security | RBAC, ServiceAccounts, security contexts, scanning | ✅ Completed |
-| 10 | Observability | Prometheus, Grafana, metrics, logs | ⬜ Planned |
-| 11 | CI/CD & Container Security | GitHub Actions, image builds, scanning, registry | ⬜ Planned |
-| 12 | AKS Infrastructure with Terraform | AKS, ACR, identity, networking, Terraform | ⬜ Planned |
-| 13 | GitOps Platform Engineering | Argo CD, declarative delivery | ⬜ Planned |
-| 14 | Failure Testing & Troubleshooting | Pod/node/network/application failures | ⬜ Planned |
-| 15 | Production Validation & Portfolio Closure | Architecture, documentation, teardown, GitHub | ⬜ Planned |
+| 10 | Observability | Prometheus, Grafana, metrics, logs | ✅ Completed |
+| 11 | CI/CD & Container Security | GitHub Actions, image builds, scanning, registry | ✅ Completed |
+| 12 | AKS Infrastructure with Terraform | AKS, managed identity, networking, Terraform | ✅ Completed |
+| 13 | GitOps Platform Engineering | Argo CD, declarative delivery | ✅ Completed |
+| 14 | Failure Testing & Troubleshooting | Pod recovery, container failures, image retrieval, rollback | ✅ Completed |
+| 15 | Production Validation & Portfolio Closure | Architecture, documentation, teardown, GitHub | ✅ Completed |
 
 ## Repository Structure
 
@@ -251,8 +218,41 @@ Detailed evidence and limitations: [Phase 13 GitOps Validation](docs/phase-13-gi
 
 Detailed evidence and limitations: [Phase 14 Failure Testing](docs/phase-14-failure-testing.md).
 
-### Next Phase
+### Phase 15 — Production Validation & Portfolio Closure — Completed
 
-- Phase 15 — Production Validation & Portfolio Closure.
+- Verified two Ready Kubernetes nodes and all 30 pods Running and Ready across six namespaces.
+- Verified all 14 deployments and four application replicas available.
+- Validated all five application endpoints with HTTP 200 responses.
+- Passed all ten inspected container runtime security checks.
+- Verified Argo CD synchronization and application health.
+- Validated Prometheus, Grafana and Alertmanager functionality, with 20 of 25 scrape targets healthy.
+- Completed final repository security assessment with zero reported HIGH or CRITICAL dependency vulnerabilities and zero reported secrets within the scan scope.
+- Documented 27 HIGH configuration findings in earlier learning manifests and 47 previously recorded HIGH container image findings.
+- Verified Azure AKS infrastructure decommissioning and approximately EUR 1.30 in reported December month-to-date expenditure.
 
-**Project progress: 14 of 15 phases technically completed (93.3%).**
+Detailed results: [Final Project Validation](docs/phase-15-final-validation.md).
+
+## Final Engineering Achievements
+
+- Infrastructure as Code using Terraform and Azure AKS.
+- Kubernetes workload engineering, networking, storage and security.
+- Helm application packaging and environment-specific configuration.
+- GitHub Actions CI and container vulnerability scanning.
+- Prometheus, Grafana and Alertmanager observability.
+- Declarative GitOps continuous delivery using Argo CD.
+- Automatic configuration reconciliation and Kubernetes workload recovery.
+- Processed 98,455 successful HTTP requests in approximately 180 seconds, averaging 547 requests per second.
+- Demonstrated horizontal pod autoscaling from 2 to 5 replicas and back to 2.
+- Demonstrated failed deployment recovery and Kubernetes rollback.
+- Controlled cloud infrastructure lifecycle and expenditure.
+
+## Production Readiness Considerations
+
+This project demonstrates production-oriented cloud-native engineering practices in development and laboratory environments. Outstanding security findings, monitoring limitations and infrastructure constraints are documented in the final validation report. Portfolio completion does not constitute unrestricted production readiness.
+
+## Project Completion
+
+- Technical completion date: December 5, 2026.
+- Original engineering phases completed: 15 of 15.
+- Technical project progress: 100%.
+- Final publication and CI verification required for official closure.
