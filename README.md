@@ -236,9 +236,23 @@ Declarative configuration: [Argo CD Application](gitops/argocd/platform-api.yaml
 
 Detailed evidence and limitations: [Phase 13 GitOps Validation](docs/phase-13-gitops-validation.md).
 
+### Phase 14 — Failure Testing & Troubleshooting — Completed
+
+- Simulated individual Kubernetes pod failure and verified automatic ReplicaSet recovery.
+- Diagnosed repeated container startup failures using termination states, exit codes and Kubernetes BackOff events.
+- Reproduced and diagnosed ErrImagePull and ImagePullBackOff failures using a nonexistent GHCR image tag.
+- Demonstrated failed deployment recovery using native Kubernetes rollout rollback.
+- Verified preservation of both healthy application replicas during the observed failed rollout.
+- Successfully restored the known-good application image and scaled the faulty ReplicaSet to zero.
+- Restored Argo CD automated synchronization, pruning and self-healing.
+- Verified final GitOps status: Synced and Healthy.
+- Validated all four tested application endpoints with HTTP 200 responses after recovery.
+- Completed controlled failure testing locally without additional Azure infrastructure expenditure.
+
+Detailed evidence and limitations: [Phase 14 Failure Testing](docs/phase-14-failure-testing.md).
+
 ### Next Phase
 
-- Phase 14 — Failure Testing & Troubleshooting.
 - Phase 15 — Production Validation & Portfolio Closure.
 
-**Project progress: 13 of 15 phases technically completed (86.7%).**
+**Project progress: 14 of 15 phases technically completed (93.3%).**
